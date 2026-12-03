@@ -6,7 +6,7 @@ interface CohortMember {
   githubUrl?: string;
 }
 
-const member: CohortMember = {
+const me: CohortMember = {
   name: "GERTRUDE EIBAN LOPATO",
   location: "Lodwar, Turkana County, Kenya",
   goals: [
@@ -15,11 +15,12 @@ const member: CohortMember = {
     "Gain hands-on experience in full-stack development",
     "Collaborate with other developers and continuously learn"
   ],
-  githubUrl: "https://github.com/eibangertrude-dotcom"
+  githubUrl: "https://github.com/eibangertrude-dotcom",
 };
 
 function introduce(member: CohortMember): string {
-  return `Hi, I'm ${member.name} from ${member.location}. My goals are to ${member.goals.join(", ")}, and my GitHub profile is ${member.githubUrl}.`;
+  const goalList = member.goals.join(" and ");
+  return `I'm ${member.name} from ${member.location}. I want to ${goalList}.`;
 }
 
-console.log(introduce(member));
+console.log(introduce(me));
